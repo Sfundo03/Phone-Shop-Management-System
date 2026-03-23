@@ -1,0 +1,231 @@
+﻿@{
+    ViewBag.Title = "V Tech Electronics - Premium Pre-Owned iPhones";
+}
+
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4">Welcome to V Tech Electronics</h1>
+        <p class="lead">Premium Pre-Owned iPhones at Unbeatable Prices</p>
+        <p><i class="fas fa-truck"></i> Nationwide Delivery Across South Africa</p>
+        <p><i class="fab fa-whatsapp"></i> Contact us on WhatsApp: +27 69 425 8632</p>
+        @if (!Request.IsAuthenticated)
+        {
+            <div class="mt-4">
+                <a href="@Url.Action("Index", "Products")" class="btn btn-primary btn-lg mx-2">
+                    <i class="fas fa-shopping-bag"></i> Shop Now
+                </a>
+                <a href="@Url.Action("Register", "Account")" class="btn btn-outline-light btn-lg mx-2">
+                    <i class="fas fa-user-plus"></i> Register
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="mt-4">
+                <a href="@Url.Action("Index", "Products")" class="btn btn-primary btn-lg">
+                    <i class="fas fa-shopping-bag"></i> Browse Products
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-md-4 text-center mb-3">
+            <div class="feature-card p-4">
+                <i class="fas fa-check-circle fa-3x" style="color: #667eea;"></i>
+                <h3 class="mt-3">Premium Quality</h3>
+                <p>All phones are thoroughly tested and certified pre-owned with 6-month warranty</p>
+            </div>
+        </div>
+        <div class="col-md-4 text-center mb-3">
+            <div class="feature-card p-4">
+                <i class="fas fa-truck fa-3x" style="color: #667eea;"></i>
+                <h3 class="mt-3">Nationwide Delivery</h3>
+                <p>Fast and reliable delivery across South Africa. R100 delivery fee nationwide</p>
+            </div>
+        </div>
+        <div class="col-md-4 text-center mb-3">
+            <div class="feature-card p-4">
+                <i class="fas fa-shield-alt fa-3x" style="color: #667eea;"></i>
+                <h3 class="mt-3">Secure Payment</h3>
+                <p>Safe and secure payment processing with all major credit/debit cards</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h2>Popular Models</h2>
+            <hr style="width: 100px; height: 3px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 20px auto;" />
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="text-center p-3" style="background-color: #f8f9fa; height: 200px; display: flex; align-items: center; justify-content: center;">
+                    <img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-8.jpg" class="img-fluid" alt="iPhone 8" style="max-height: 180px; object-fit: contain;">
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">iPhone 8</h5>
+                    <p class="card-text">64GB Storage</p>
+                    <p class="price-tag" style="font-size: 24px; font-weight: bold; color: #667eea;">R2,799</p>
+                    <p class="text-muted small">Pre-owned - Excellent condition</p>
+                    @if (Request.IsAuthenticated)
+                    {
+                        <button class="btn btn-primary add-to-cart-home" data-id="1" data-color="Black">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Login to Purchase
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="text-center p-3" style="background-color: #f8f9fa; height: 200px; display: flex; align-items: center; justify-content: center;">
+                    <img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-xr-new.jpg" class="img-fluid" alt="iPhone XR" style="max-height: 180px; object-fit: contain;">
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">iPhone XR</h5>
+                    <p class="card-text">64GB Storage</p>
+                    <p class="price-tag" style="font-size: 24px; font-weight: bold; color: #667eea;">R3,699</p>
+                    <p class="text-muted small">Pre-owned - Excellent condition</p>
+                    @if (Request.IsAuthenticated)
+                    {
+                        <button class="btn btn-primary add-to-cart-home" data-id="2" data-color="Black">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Login to Purchase
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="text-center p-3" style="background-color: #f8f9fa; height: 200px; display: flex; align-items: center; justify-content: center;">
+                    <img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-xs.jpg" class="img-fluid" alt="iPhone XS" style="max-height: 180px; object-fit: contain;">
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">iPhone XS</h5>
+                    <p class="card-text">64GB Storage</p>
+                    <p class="price-tag" style="font-size: 24px; font-weight: bold; color: #667eea;">R4,199</p>
+                    <p class="text-muted small">Pre-owned - Excellent condition</p>
+                    @if (Request.IsAuthenticated)
+                    {
+                        <button class="btn btn-primary add-to-cart-home" data-id="3" data-color="Gold">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Login to Purchase
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h2>Why Choose Us?</h2>
+            <hr style="width: 100px; height: 3px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 20px auto;" />
+        </div>
+        <div class="col-md-6">
+            <div class="info-card p-4">
+                <h4><i class="fas fa-check-circle text-success"></i> Quality Assurance</h4>
+                <p>Every phone undergoes rigorous testing and quality checks before being listed for sale. 6-month warranty included.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="info-card p-4">
+                <h4><i class="fas fa-headset" style="color: #667eea;"></i> Customer Support</h4>
+                <p>Contact us on WhatsApp at <strong>+27 69 425 8632</strong> for any inquiries or support. We're here to help!</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="info-card p-4">
+                <h4><i class="fas fa-credit-card text-info"></i> Flexible Payment</h4>
+                <p>Secure payment options with all major credit and debit cards accepted. Safe and encrypted transactions.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="info-card p-4">
+                <h4><i class="fas fa-undo-alt" style="color: #f39c12;"></i> Warranty</h4>
+                <p>All phones come with a 6-month warranty for your peace of mind. Buy with confidence!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function() {
+            $('.add-to-cart-home').click(function() {
+                var button = $(this);
+                var productId = button.data('id');
+                var color = button.data('color');
+                var quantity = 1;
+
+                button.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Adding...');
+
+                $.ajax({
+                    url: '@Url.Action("AddToCart", "Cart")',
+                    type: 'POST',
+                    data: {
+                        productId: productId,
+                        color: color,
+                        quantity: quantity
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            showNotification('Product added to cart!', 'success');
+                            updateCartCount();
+                        } else {
+                            showNotification(response.message || 'Error adding to cart', 'error');
+                        }
+                    },
+                    error: function() {
+                        showNotification('Error adding to cart', 'error');
+                    },
+                    complete: function() {
+                        button.prop('disabled', false).html('<i class="fas fa-cart-plus"></i> Add to Cart');
+                    }
+                });
+            });
+        });
+
+        function showNotification(message, type) {
+            var alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            var icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            var alert = $('<div class="alert ' + alertClass + ' alert-dismissible fade show" role="alert">' +
+                '<i class="fas ' + icon + '"></i> ' + message +
+                '<button type="button" class="btn-close" data-bs-dismiss="alert"></button>' +
+                '</div>');
+            $('.container').prepend(alert);
+            setTimeout(function() {
+                alert.fadeOut('slow', function() { $(this).remove(); });
+            }, 3000);
+        }
+
+        function updateCartCount() {
+            $.get('@Url.Action("GetCartCount", "Cart")', function(data) {
+                $('#cartCount').text(data);
+            });
+        }
+    </script>
+}

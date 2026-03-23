@@ -1,0 +1,157 @@
+﻿@model IEnumerable<OnlineStore.Models.Product>
+@{
+    ViewBag.Title = "Our Products";
+}
+
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2><i class="fas fa-mobile-alt"></i> Our Products</h2>
+            <hr style="width: 100px; height: 3px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 20px 0;" />
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-filter"></i> Filter Products</h5>
+                    @using (Html.BeginForm("Index", "Products", FormMethod.Get, new { @class = "row g-3" }))
+                    {
+                        <div class="col-md-4">
+                            <label class="form-label">Model</label>
+                            @Html.DropDownList("model", ViewBag.Models as SelectList, "All Models", new { @class = "form-control" })
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Min Price (R)</label>
+                            <input type="number" name="minPrice" class="form-control" value="@ViewBag.MinPrice" placeholder="Min Price" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Max Price (R)</label>
+                            <input type="number" name="maxPrice" class="form-control" value="@ViewBag.MaxPrice" placeholder="Max Price" />
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-search"></i> Filter
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        @if (!Model.Any())
+        {
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle"></i> No products found matching your criteria.
+                </div>
+            </div>
+        }
+        else
+        {
+            foreach (var product in Model)
+            {
+                string imageUrl = "";
+                if (product.Model.Contains("iPhone 8"))
+                {
+                    imageUrl = "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-8.jpg";
+                }
+                else if (product.Model.Contains("iPhone XR"))
+                {
+                    imageUrl = "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-xr-new.jpg";
+                }
+                else if (product.Model.Contains("iPhone XS"))
+                {
+                    imageUrl = "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-xs.jpg";
+                }
+                else
+                {
+                    imageUrl = "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-8.jpg";
+                }
+
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="text-center p-3" style="background-color: #f8f9fa; height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <img src="@imageUrl" class="img-fluid" alt="@product.Model" style="max-height: 180px; object-fit: contain;">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">@product.Model</h5>
+                            <p class="card-text">
+                                <strong>Storage:</strong> @product.Storage<br />
+                                <strong>Color:</strong> @product.Color<br />
+                                <strong>Price:</strong> <span class="price-tag" style="font-size: 20px; color: #667eea; font-weight: bold;">R @product.Price.ToString("N0")</span>
+                            </p>
+                            <p class="card-text small text-muted">@(product.Description ?? "Premium pre-owned device in excellent condition with 6-month warranty")</p>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary add-to-cart-btn" data-id="@product.Id" data-color="@product.Color">
+                                    <i class="fas fa-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function() {
+            $('.add-to-cart-btn').click(function() {
+                var button = $(this);
+                var productId = button.data('id');
+                var color = button.data('color');
+                var quantity = 1;
+
+                button.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Adding...');
+
+                $.ajax({
+                    url: '@Url.Action("AddToCart", "Cart")',
+                    type: 'POST',
+                    data: {
+                        productId: productId,
+                        color: color,
+                        quantity: quantity
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            showNotification('Product added to cart!', 'success');
+                            updateCartCount();
+                        } else {
+                            showNotification(response.message || 'Error adding to cart', 'error');
+                        }
+                    },
+                    error: function() {
+                        showNotification('Error adding to cart', 'error');
+                    },
+                    complete: function() {
+                        button.prop('disabled', false).html('<i class="fas fa-cart-plus"></i> Add to Cart');
+                    }
+                });
+            });
+        });
+
+        function showNotification(message, type) {
+            var alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            var icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            var alert = $('<div class="alert ' + alertClass + ' alert-dismissible fade show" role="alert">' +
+                '<i class="fas ' + icon + '"></i> ' + message +
+                '<button type="button" class="btn-close" data-bs-dismiss="alert"></button>' +
+                '</div>');
+            $('.container').prepend(alert);
+            setTimeout(function() {
+                alert.fadeOut('slow', function() { $(this).remove(); });
+            }, 3000);
+        }
+
+        function updateCartCount() {
+            $.get('@Url.Action("GetCartCount", "Cart")', function(data) {
+                $('#cartCount').text(data);
+            });
+        }
+    </script>
+}
